@@ -21,9 +21,23 @@ void* HiloA(void* arg) {
     pthread_exit(NULL);
 }
 
-// Hilo B: Desarrollado por Integrante 2
+// Hilo B: Desarrollado por Integrante 2 (Roberto Ferrer)
 void* HiloB(void* arg) {
-    // TODO: esperar a C, asignar nuevo valor y avisar a C
+    // Esperar a que C limpie la variable (P / Wait)
+    sem_wait(&semCB);
+
+    printf("[Hilo B - Dev: Roberto Ferrer] Paso 3: Hilo C ya limpio la variable\n");
+    sleep(1);
+
+    pthread_mutex_lock(&mutex);
+    variable_compartida = 17; // cifra 2
+    printf("[Hilo B - Dev: Roberto Ferrer] Paso 3: Nuevo valor en variable_compartida = %d\n", variable_compartida);
+    pthread_mutex_unlock(&mutex);
+
+    printf("[Hilo B - Dev: Roberto Ferrer] Paso 3: Liberando Hilo C.\n");
+
+    // Avisar a C (V / Signal)
+    sem_post(&semBC);
     pthread_exit(NULL);
 }
 
