@@ -15,9 +15,21 @@ sem_t semAC; // A avisa a C
 sem_t semCB; // C avisa a B
 sem_t semBC; // B avisa a C
 
-// Hilo A: Desarrollado por Integrante 1
+// Hilo A: Desarrollado por Integrante 1 (Mario Sanchez)
 void* HiloA(void* arg) {
-    // TODO: asignar valor a variable_compartida y avisar a C
+    printf("[Hilo A - Dev: Mario Sanchez] Paso 1: Iniciando...\n");
+    sleep(1);
+
+    // Escribir la cifra 1 en la variable compartida
+    pthread_mutex_lock(&mutex);
+    variable_compartida = 25;
+    printf("[Hilo A - Dev: Mario Sanchez] Paso 1: variable_compartida = %d\n", variable_compartida);
+    pthread_mutex_unlock(&mutex);
+
+    printf("[Hilo A - Dev: Mario Sanchez] Paso 1: Liberando Hilo C.\n");
+
+    // Incrementar semáforo semAC (V / Signal)
+    sem_post(&semAC);
     pthread_exit(NULL);
 }
 
