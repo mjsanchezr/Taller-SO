@@ -10,9 +10,9 @@ sem_t semBC;
 
 // Hilo A: Desarrollado por Integrante 1
 void* HiloA(void* arg) {
-    printf("[Hilo A - Dev: Mario Sanchez] Paso 1: Iniciando preparación de datos...\n");
+    printf("[Hilo A] Paso 1: Iniciando preparación de datos...\n");
     sleep(1); // Simula tiempo de procesamiento (1 segundo)
-    printf("[Hilo A - Dev: Mario Sanchez] Paso 1: Datos listos. Liberando Hilo B.\n");
+    printf("[Hilo A] Paso 1: Datos listos. Liberando Hilo B.\n");
     
     // Incrementar semáforo semAB (V / Signal)
     sem_post(&semAB);
@@ -24,9 +24,9 @@ void* HiloB(void* arg) {
     // Esperar señal de A (P / Wait)
     sem_wait(&semAB);
     
-    printf("[Hilo B] Paso 2: Procesando información de Hilo A...\n");
+    printf("[Hilo B - Dev: Roberto Ferrer] Paso 2: Procesando información de Hilo A...\n");
     sleep(1);
-    printf("[Hilo B] Paso 2: Procesamiento terminado. Liberando Hilo C.\n");
+    printf("[Hilo B - Dev: Roberto Ferrer] Paso 2: Procesamiento terminado. Liberando Hilo C.\n");
     
     // Incrementar semáforo semBC (V / Signal)
     sem_post(&semBC);
@@ -38,9 +38,9 @@ void* HiloC(void* arg) {
     // Esperar señal de B (P / Wait)
     sem_wait(&semBC);
     
-    printf("[Hilo C - Dev: Samantha Castro] Paso 3: Consolidando y mostrando resultados finales.\n");
+    printf("[Hilo C] Paso 3: Consolidando y mostrando resultados finales.\n");
     sleep(1);
-    printf("[Hilo C - Dev: Samantha Castro] Paso 3: Proceso completo finalizado exitosamente.\n");
+    printf("[Hilo C] Paso 3: Proceso completo finalizado exitosamente.\n");
     
     pthread_exit(NULL);
 }
