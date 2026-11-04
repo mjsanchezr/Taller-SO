@@ -27,10 +27,42 @@ void* HiloB(void* arg) {
     pthread_exit(NULL);
 }
 
-// Hilo C: Desarrollado por Integrante 3
+// Hilo C: Desarrollado por Integrante 3 (Samantha Castro)
 void* HiloC(void* arg) {
-    // TODO parte 1: esperar a A, guardar cifra 1, limpiar variable y avisar a B
-    // TODO parte 2: esperar a B, leer cifra 2, sumar e imprimir
+    int cifra1, cifra2, suma;
+
+    // Parte 1: esperar a que A ponga la cifra 1 (P / Wait)
+    sem_wait(&semAC);
+
+    printf("[Hilo C - Dev: Samantha Castro] Paso 2: Hilo A ya puso la cifra 1\n");
+    sleep(1);
+
+    // Guardar la cifra 1 y limpiar la variable compartida
+    pthread_mutex_lock(&mutex);
+    cifra1 = variable_compartida;
+    variable_compartida = 0;
+    printf("[Hilo C - Dev: Samantha Castro] Paso 2: Cifra 1 guardada = %d, variable_compartida = %d\n", cifra1, variable_compartida);
+    pthread_mutex_unlock(&mutex);
+
+    printf("[Hilo C - Dev: Samantha Castro] Paso 2: Liberando Hilo B.\n");
+
+    // Avisar a B (V / Signal)
+    sem_post(&semCB);
+
+    // Parte 2: esperar a que B ponga la cifra 2 (P / Wait)
+    sem_wait(&semBC);
+
+    // Leer la cifra 2
+    pthread_mutex_lock(&mutex);
+    cifra2 = variable_compartida;
+    pthread_mutex_unlock(&mutex);
+
+    suma = cifra1 + cifra2;
+
+    printf("[Hilo C - Dev: Samantha Castro] Paso 4: Desglose final\n");
+    printf("[Hilo C - Dev: Samantha Castro] Paso 4: Cifra 1 (Hilo A) = %d\n", cifra1);
+    printf("[Hilo C - Dev: Samantha Castro] Paso 4: Cifra 2 (Hilo B) = %d\n", cifra2);
+    printf("[Hilo C - Dev: Samantha Castro] Paso 4: Suma total = %d\n", suma);
     pthread_exit(NULL);
 }
 
