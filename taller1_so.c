@@ -15,6 +15,11 @@ sem_t semAC; // A avisa a C
 sem_t semCB; // C avisa a B
 sem_t semBC; // B avisa a C
 
+<<<<<<< HEAD
+// Hilo A: Desarrollado por Integrante 1
+void* HiloA(void* arg) {
+    // TODO: asignar valor a variable_compartida y avisar a C
+=======
 // Hilo A: Desarrollado por Integrante 1 (Mario Sanchez)
 void* HiloA(void* arg) {
     printf("[Hilo A - Dev: Mario Sanchez] Paso 1: Iniciando...\n");
@@ -30,6 +35,7 @@ void* HiloA(void* arg) {
 
     // Incrementar semáforo semAC (V / Signal)
     sem_post(&semAC);
+>>>>>>> origin/main
     pthread_exit(NULL);
 }
 
@@ -39,6 +45,12 @@ void* HiloB(void* arg) {
     pthread_exit(NULL);
 }
 
+<<<<<<< HEAD
+// Hilo C: Desarrollado por Integrante 3
+void* HiloC(void* arg) {
+    // TODO parte 1: esperar a A, guardar cifra 1, limpiar variable y avisar a B
+    // TODO parte 2: esperar a B, leer cifra 2, sumar e imprimir
+=======
 // Hilo C: Desarrollado por Integrante 3 (Samantha Castro)
 void* HiloC(void* arg) {
     int cifra1, cifra2, suma;
@@ -75,6 +87,7 @@ void* HiloC(void* arg) {
     printf("[Hilo C - Dev: Samantha Castro] Paso 4: Cifra 1 (Hilo A) = %d\n", cifra1);
     printf("[Hilo C - Dev: Samantha Castro] Paso 4: Cifra 2 (Hilo B) = %d\n", cifra2);
     printf("[Hilo C - Dev: Samantha Castro] Paso 4: Suma total = %d\n", suma);
+>>>>>>> origin/main
     pthread_exit(NULL);
 }
 
